@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>موقعي الخاص</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body{
+      margin:0;
+      height:100vh;
+      background:linear-gradient(135deg,#1a1a2e,#16213e,#0f3460);
+      font-family: Tahoma, Arial, sans-serif;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:#fff;
+    }
+
+    .box{
+      background:rgba(255,255,255,0.08);
+      padding:30px;
+      border-radius:18px;
+      box-shadow:0 20px 40px rgba(0,0,0,.4);
+      width:90%;
+      max-width:400px;
+      text-align:center;
+      backdrop-filter: blur(8px);
+    }
+
+    h1{
+      margin-bottom:10px;
+      font-size:26px;
+    }
+
+    p{
+      font-size:16px;
+      line-height:1.7;
+    }
+
+    input{
+      width:100%;
+      padding:12px;
+      border-radius:10px;
+      border:none;
+      margin-top:15px;
+      font-size:16px;
+      text-align:center;
+    }
+
+    button{
+      margin-top:15px;
+      padding:12px 25px;
+      border:none;
+      border-radius:12px;
+      background:#ff4d6d;
+      color:white;
+      font-size:16px;
+      cursor:pointer;
+    }
+
+    button:hover{
+      background:#ff2f55;
+    }
+
+    .hidden{
+      display:none;
+    }
+
+    .error{
+      color:#ffb3b3;
+      margin-top:10px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- شاشة القفل -->
+  <div class="box" id="lockBox">
+    <h1> تفضلي ي اميره♥️</h1>
+    <p>الرجاء إدخال كلمة المرور</p>
+    <input type="password" id="password" placeholder="كلمة المرور">
+    <button onclick="checkPassword()">دخول</button>
+    <div class="error" id="error"></div>
+  </div>
+
+  <!-- محتوى الموقع -->
+  <div class="box hidden" id="contentBox">
+    <h1>❤ مرحبآ حبيبتي</h1>
+    <p>
+      حبيبتي ارجو انا تسمعي جيدآ انا احبيك كثيرآ وانتي تعرفينا هذا الشي ولنا يتغير وسوف اضل احبيك حتى اموت واريد انا تعرفي با انني اخاف عليك كثيرآ ولا اريد ان يصير لكي مكروه ولا احتمل اركي حزينه فان لا افكر ولا اهتم لا شي ولا اريد شي كل ما اريده ان تكوني مبسوطه وسعيده فهذا اهم شي واذا زعلتي مني دون انا اشعر فا ارجو منكي ان تسامحينا فان لا استطيع العيش بدونيك فلا تكوني قاسيه ي روحي <br>
+      احبيك ي اميرتي♥
+    </p>
+  </div>
+
+  <script>
+    const PASSWORD = "1234"; // ← غيّر كلمة المرور هنا
+
+    function checkPassword(){
+      const input = document.getElementById("password").value;
+      const error = document.getElementById("error");
+
+      if(input === PASSWORD){
+        document.getElementById("lockBox").classList.add("hidden");
+        document.getElementById("contentBox").classList.remove("hidden");
+      }else{
+        error.textContent = "كلمة المرور غير صحيحة ❌";
+      }
+    }
+  </script>
+
+</body>
+</html>
